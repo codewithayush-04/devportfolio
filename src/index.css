@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: #2563eb;
+  --color-muted: #64748b;
+  --color-surface: #ffffff;
+  --color-surface-2: #f1f5f9;
+  --color-border: #e2e8f0;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans antialiased overflow-x-hidden;
+    @apply bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  ::selection {
+    @apply bg-primary/20 text-slate-900;
+  }
+}
+
+@layer utilities {
+  .page-wrap {
+    @apply min-h-[calc(100vh-4rem)] pt-20 pb-16;
+  }
+
+  .container-custom {
+    @apply max-w-5xl mx-auto px-5 sm:px-6;
+  }
+
+  .section-block {
+    @apply py-12 md:py-16;
+  }
+
+  .section-block + .section-block {
+    @apply border-t border-slate-200 dark:border-slate-800;
+  }
+
+  .card {
+    @apply rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900;
+  }
+
+  .card-hover {
+    @apply rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-200 dark:border-slate-800 dark:bg-slate-900;
+    @apply hover:border-slate-300 hover:shadow-sm dark:hover:border-slate-700;
+  }
+
+  .page-title {
+    @apply text-3xl md:text-4xl font-display font-bold tracking-tight text-slate-900 dark:text-white;
+  }
+
+  .page-subtitle {
+    @apply mt-3 text-base md:text-lg text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed;
+  }
+
+  .section-label {
+    @apply text-xs font-semibold uppercase tracking-widest text-primary mb-2;
+  }
+
+  .section-title {
+    @apply text-xl md:text-2xl font-display font-semibold text-slate-900 dark:text-white mb-1;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-700;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800;
+  }
+
+  .nav-link {
+    @apply text-sm font-medium text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white;
+  }
+
+  .nav-link-active {
+    @apply text-primary dark:text-blue-400;
+  }
+}
