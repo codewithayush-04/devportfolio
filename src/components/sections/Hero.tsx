@@ -7,8 +7,8 @@ import {
   FaEnvelope,
   FaArrowRight,
 } from "react-icons/fa";
-import { SiLeetcode, SiHackerrank } from "react-icons/si";
 import {
+  SiLeetcode,
   SiReact,
   SiJavascript,
   SiHtml5,
