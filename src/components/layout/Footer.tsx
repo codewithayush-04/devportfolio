@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import { FaGithub, FaLinkedin, FaTwitter, FaEnvelope } from "react-icons/fa";
-import { SiLeetcode, SiHackerrank } from "react-icons/si";
+import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
+import { SiLeetcode } from "react-icons/si";
 import { siteConfig, navLinks } from "../../config/site";
 
 const socialIcons = [
@@ -8,18 +8,16 @@ const socialIcons = [
   { icon: FaLinkedin, href: siteConfig.social.linkedin, label: "LinkedIn" },
   { icon: FaEnvelope, href: siteConfig.social.email, label: "Email" },
   { icon: SiLeetcode, href: siteConfig.social.leetcode, label: "LeetCode" },
-  { icon: SiHackerrank, href: siteConfig.social.hackerrank, label: "HackerRank" },
-  { icon: FaTwitter, href: siteConfig.social.twitter, label: "Twitter" },
 ];
 
 export default function Footer() {
   return (
-    <footer className="border-t border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900/50">
+    <footer className="border-t border-[#1e1e2e] bg-[#0a0a0f]">
       <div className="container-custom py-10">
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <div>
-            <p className="font-display font-semibold text-slate-900 dark:text-white">Ayush Gupta</p>
-            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            <p className="font-display font-semibold text-white">Ayush Gupta</p>
+            <p className="mt-1 text-sm text-slate-500">
               Frontend Developer · React · Problem Solver
             </p>
           </div>
@@ -29,7 +27,7 @@ export default function Footer() {
               <Link
                 key={link.path}
                 to={link.path}
-                className="text-sm text-slate-600 hover:text-primary dark:text-slate-400 dark:hover:text-blue-400 transition-colors"
+                className="text-sm text-slate-500 hover:text-yellow-400 transition-colors"
               >
                 {link.label}
               </Link>
@@ -44,7 +42,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="rounded-lg p-2 text-slate-500 hover:bg-white hover:text-slate-900 dark:hover:bg-slate-800 dark:hover:text-white transition-colors"
+                className="rounded-lg p-2 text-slate-500 hover:text-yellow-400 transition-colors"
               >
                 <Icon className="h-4 w-4" />
               </a>
@@ -52,7 +50,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <p className="mt-8 text-center text-xs text-slate-400 dark:text-slate-500">
+        <p className="mt-8 text-center text-xs text-slate-600">
           © 2026 Ayush Gupta. All rights reserved.
         </p>
       </div>

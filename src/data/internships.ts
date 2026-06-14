@@ -1,77 +1,67 @@
 import type { IconType } from "react-icons";
-import { SiReact, SiTailwindcss, SiFramer, SiVite, SiHtml5, SiCss, SiJavascript } from "react-icons/si";
+import { SiReact, SiTailwindcss, SiFramer, SiVite } from "react-icons/si";
+export interface InternshipTask {
+  id: string;
+  title: string;
+  description: string;
+  codeUrl: string;
+}
 
 export interface Internship {
   id: string;
   company: string;
   role: string;
   duration: string;
-  project: string;
   description: string;
-  highlights: string[];
-  technologies: { name: string; icon: IconType }[];
-  certificateUrl?: string;
+  tasks: InternshipTask[];
+  technologies: { name: string; icon: IconType; color: string }[];
+  offerLetterUrl: string;
+  certificateUrl: string;
 }
 
-export const internships: Internship[] = [
-  {
-    id: "0001-cars",
-    company: "0001 Cars",
-    role: "Web Development Intern",
-    duration: "Project Based",
-    project: "0001 Cars Website",
-    description:
-      "Built and maintained a modern automotive platform for 0001 Cars with responsive layouts, vehicle listings, and a clean user interface for customers browsing cars online.",
-    highlights: [
-      "Designed responsive pages for vehicle showcase and business branding",
-      "Implemented interactive UI components with HTML, CSS, and JavaScript",
-      "Focused on usability, layout structure, and mobile-friendly design",
-    ],
-    technologies: [
-      { name: "HTML5", icon: SiHtml5 },
-      { name: "CSS3", icon: SiCss },
-      { name: "JavaScript", icon: SiJavascript },
-    ],
-  },
-  {
-    id: "aman-global",
-    company: "Aman Global Enterprises",
-    role: "Web Development Intern",
-    duration: "Internship",
-    project: "Business Website Development",
-    description:
-      "Worked with Aman Global Enterprises to develop a professional business website showcasing company services, corporate identity, and client-facing information.",
-    highlights: [
-      "Contributed to corporate website layout and frontend development",
-      "Improved page structure, navigation, and visual presentation",
-      "Gained experience working on real client-oriented business requirements",
-    ],
-    technologies: [
-      { name: "HTML5", icon: SiHtml5 },
-      { name: "CSS3", icon: SiCss },
-      { name: "JavaScript", icon: SiJavascript },
-      { name: "React.js", icon: SiReact },
-    ],
-  },
-  {
-    id: "kodbud",
-    company: "KodBud Solutions",
-    role: "Frontend Development Intern",
-    duration: "4 Weeks",
-    project: "Professional Portfolio Website",
-    description:
-      "Completed a 4-week internship at KodBud Solutions building a modern portfolio website with React, animations, and production-ready UI practices.",
-    highlights: [
-      "Developed a full portfolio website with React.js and modern tooling",
-      "Applied responsive design, component architecture, and Git workflows",
-      "Delivered the project successfully and received an internship certificate",
-    ],
-    technologies: [
-      { name: "React.js", icon: SiReact },
-      { name: "Vite", icon: SiVite },
-      { name: "Tailwind CSS", icon: SiTailwindcss },
-      { name: "Framer Motion", icon: SiFramer },
-    ],
-    certificateUrl: "#",
-  },
-];
+export const kodbudInternship: Internship = {
+  id: "kodbud",
+  company: "KodBud Solutions",
+  role: "Frontend Development Intern",
+  duration: "4 Weeks",
+  description:
+    "Completed a 4-week internship at KodBud Solutions, working on real-world web development tasks and delivering a professional portfolio website.",
+  tasks: [
+    {
+      id: "task-1",
+      title: "Project Setup & Architecture",
+      description:
+        "Initialized the portfolio project with React.js, Vite, and configured the folder structure for scalable development.",
+      codeUrl: "https://github.com/codewithayush-04/task1",
+    },
+    {
+      id: "task-2",
+      title: "UI Components & Layout",
+      description:
+        "Built reusable UI components, responsive layouts, and section-based page structure with clean design patterns.",
+      codeUrl: "https://github.com/codewithayush-04/task-2-",
+    },
+    {
+      id: "task-3",
+      title: "Animations & Interactivity",
+      description:
+        "Implemented Framer Motion animations, hover effects, and interactive elements for a polished user experience.",
+      codeUrl: "https://github.com/codewithayush-04/task-3",
+    },
+    {
+      id: "task-4",
+      title: "Final Portfolio Delivery",
+      description:
+        "Completed the full portfolio website with Tailwind CSS styling, tested responsiveness, and delivered the final project.",
+      codeUrl: "https://github.com/codewithayush-04/task4",
+    },
+  ],
+  technologies: [
+    { name: "React.js", icon: SiReact, color: "#61DAFB" },
+    { name: "Vite", icon: SiVite, color: "#646CFF" },
+    { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4" },
+    { name: "Framer Motion", icon: SiFramer, color: "#0055FF" },
+  ],
+  offerLetterUrl: "/offer-letter.pdf",
+  certificateUrl: "/certificate.pdf",
+};

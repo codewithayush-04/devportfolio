@@ -1,5 +1,6 @@
 import { FaCheckCircle, FaExternalLinkAlt } from "react-icons/fa";
 import { SiReact, SiTailwindcss, SiFramer, SiVite } from "react-icons/si";
+import { siteConfig } from "../../config/site";
 
 const timelineItems = [
   {
@@ -45,7 +46,12 @@ export default function InternshipProjects({ compact: _compact }: InternshipProj
         </div>
       ))}
 
-      <a href="#" className="btn-secondary inline-flex mt-2">
+      <a
+        href={siteConfig.kodbud.certificateUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="btn-secondary inline-flex mt-2"
+      >
         <FaExternalLinkAlt className="h-3.5 w-3.5" />
         View Certificate
       </a>

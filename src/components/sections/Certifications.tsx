@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FaDownload, FaExternalLinkAlt, FaEye } from "react-icons/fa";
+import { FaDownload, FaExternalLinkAlt, FaEye, FaCertificate } from "react-icons/fa";
 import Modal from "../ui/Modal";
 import {
   certifications,
@@ -16,6 +16,8 @@ interface CertificationsProps {
 export default function Certifications({ compact: _compact }: CertificationsProps) {
   const [filter, setFilter] = useState<CertCategory | "all">("all");
   const [selected, setSelected] = useState<Certification | null>(null);
+
+  const isPdf = (url: string) => url.toLowerCase().endsWith(".pdf");
 
   const filtered =
     filter === "all"
@@ -56,7 +58,13 @@ export default function Certifications({ compact: _compact }: CertificationsProp
               onClick={() => setSelected(cert)}
               className="relative block h-32 w-full overflow-hidden cursor-pointer"
             >
-              <img src={cert.image} alt={cert.title} className="h-full w-full object-cover" loading="lazy" />
+              {isPdf(cert.image) ? (
+                <div className="flex h-full w-full items-center justify-center bg-[#12121a]">
+                  <FaCertificate className="h-10 w-10 text-primary" />
+                </div>
+              ) : (
+                <img src={cert.image} alt={cert.title} className="h-full w-full object-cover" loading="lazy" />
+              )}
               <span className="absolute inset-0 flex items-center justify-center bg-black/0 hover:bg-black/30 transition-colors">
                 <FaEye className="h-5 w-5 text-white opacity-0 hover:opacity-100" />
               </span>
@@ -84,9 +92,16 @@ export default function Certifications({ compact: _compact }: CertificationsProp
       </div>
 
       <Modal isOpen={!!selected} onClose={() => setSelected(null)} title={selected?.title}>
-        {selected && (
-          <img src={selected.image} alt={selected.title} className="w-full rounded-xl" />
-        )}
+        {selected &&
+          (isPdf(selected.image) ? (
+            <iframe
+              src={selected.image}
+              title={selected.title}
+              className="h-[70vh] w-full rounded-xl border-0"
+            />
+          ) : (
+            <img src={selected.image} alt={selected.title} className="w-full rounded-xl" />
+          ))}
       </Modal>
     </>
   );

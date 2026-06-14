@@ -6,6 +6,10 @@ import {
   SiCss,
   SiTailwindcss,
   SiReact,
+  SiNextdotjs,
+  SiFramer,
+  SiTypescript,
+  SiVite,
   SiNodedotjs,
   SiExpress,
   SiMysql,
@@ -14,6 +18,8 @@ import {
   SiGit,
   SiGithub,
   SiPostman,
+  SiNpm,
+  SiFigma,
 } from "react-icons/si";
 import { DiJava } from "react-icons/di";
 import { VscVscode } from "react-icons/vsc";
@@ -24,6 +30,7 @@ export type SkillCategory = "languages" | "frontend" | "backend" | "database" | 
 export interface Skill {
   name: string;
   icon: IconType;
+  color: string;
 }
 
 export const skillCategories: { id: SkillCategory; label: string }[] = [
@@ -36,30 +43,36 @@ export const skillCategories: { id: SkillCategory; label: string }[] = [
 
 export const skills: Record<SkillCategory, Skill[]> = {
   languages: [
-    { name: "C", icon: FaCode },
-    { name: "C++", icon: SiCplusplus },
-    { name: "Java", icon: DiJava },
-    { name: "JavaScript", icon: SiJavascript },
+    { name: "C", icon: FaCode, color: "#6CACE4" },
+    { name: "C++", icon: SiCplusplus, color: "#00599C" },
+    { name: "Java", icon: DiJava, color: "#ED8B00" },
+    { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E" },
+    { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
   ],
   frontend: [
-    { name: "HTML5", icon: SiHtml5 },
-    { name: "CSS3", icon: SiCss },
-    { name: "Tailwind CSS", icon: SiTailwindcss },
-    { name: "React.js", icon: SiReact },
+    { name: "HTML5", icon: SiHtml5, color: "#E34F26" },
+    { name: "CSS3", icon: SiCss, color: "#1572B6" },
+    { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4" },
+    { name: "React.js", icon: SiReact, color: "#61DAFB" },
+    { name: "Next.js", icon: SiNextdotjs, color: "#FFFFFF" },
+    { name: "Framer Motion", icon: SiFramer, color: "#0055FF" },
+    { name: "Vite", icon: SiVite, color: "#646CFF" },
   ],
   backend: [
-    { name: "Node.js", icon: SiNodedotjs },
-    { name: "Express.js", icon: SiExpress },
+    { name: "Node.js", icon: SiNodedotjs, color: "#339933" },
+    { name: "Express.js", icon: SiExpress, color: "#FFFFFF" },
   ],
   database: [
-    { name: "MySQL", icon: SiMysql },
-    { name: "MongoDB", icon: SiMongodb },
-    { name: "Supabase", icon: SiSupabase },
+    { name: "MySQL", icon: SiMysql, color: "#4479A1" },
+    { name: "MongoDB", icon: SiMongodb, color: "#47A248" },
+    { name: "Supabase", icon: SiSupabase, color: "#3ECF8E" },
   ],
   tools: [
-    { name: "Git", icon: SiGit },
-    { name: "GitHub", icon: SiGithub },
-    { name: "VS Code", icon: VscVscode },
-    { name: "Postman", icon: SiPostman },
+    { name: "Git", icon: SiGit, color: "#F05032" },
+    { name: "GitHub", icon: SiGithub, color: "#FFFFFF" },
+    { name: "VS Code", icon: VscVscode, color: "#007ACC" },
+    { name: "Postman", icon: SiPostman, color: "#FF6C37" },
+    { name: "npm", icon: SiNpm, color: "#CB3837" },
+    { name: "Figma", icon: SiFigma, color: "#F24E1E" },
   ],
 };

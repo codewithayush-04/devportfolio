@@ -1,66 +1,46 @@
-export type ProjectCategory = "all" | "web" | "game" | "fullstack";
-
 export interface Project {
   id: string;
   title: string;
+  category: string;
   description: string;
   tech: string[];
-  category: ProjectCategory;
   image: string;
-  liveUrl?: string;
   githubUrl?: string;
-  primaryButton?: { label: string; url: string };
+  liveUrl?: string;
 }
 
 export const projects: Project[] = [
   {
-    id: "gram-seva",
-    title: "Gram Seva Healthcare",
+    id: "0001-cars",
+    title: "0001 Cars Website",
+    category: "Web development",
     description:
-      "A healthcare platform designed for rural and semi-urban communities featuring digital health records, doctor dashboards, patient management, medicine tracking, emergency services, and health education.",
-    tech: ["React.js", "Node.js", "MongoDB"],
-    category: "fullstack",
-    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&q=80",
+      "Modern automotive platform for 0001 Cars featuring vehicle listings, responsive layouts, and a clean interface for customers browsing cars online.",
+    tech: ["HTML", "CSS", "JavaScript"],
+    image: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=900&h=675&fit=crop&q=80",
+    githubUrl: "https://github.com/codewithayush-04/0001.in",
     liveUrl: "#",
-    githubUrl: "#",
   },
   {
-    id: "amazon-clone",
-    title: "Amazon Clone",
+    id: "aman-global",
+    title: "Aman Global Enterprises Website",
+    category: "Web development",
     description:
-      "Frontend Amazon clone built using HTML, CSS, and JavaScript with responsive design and modern UI.",
-    tech: ["HTML", "CSS", "JavaScript"],
-    category: "web",
-    image: "https://images.unsplash.com/photo-1523474253046-6cf5890b5f77?w=800&q=80",
+      "Professional business website for Aman Global Enterprises showcasing company services, corporate identity, and client-facing information.",
+    tech: ["HTML", "CSS", "JavaScript", "React.js"],
+    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900&h=675&fit=crop&q=80",
+    githubUrl: "https://github.com/codewithayush-04/amanglobalenterprises",
     liveUrl: "#",
-    githubUrl: "#",
-  },
-  {
-    id: "flappy-bird",
-    title: "Flappy Bird Game",
-    description: "Interactive browser game built using HTML, CSS, and JavaScript.",
-    tech: ["HTML", "CSS", "JavaScript"],
-    category: "game",
-    image: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=800&q=80",
-    primaryButton: { label: "Play Game", url: "#" },
-    githubUrl: "#",
   },
   {
     id: "portfolio",
-    title: "Portfolio Website",
+    title: "Portfolio",
+    category: "Web development",
     description:
-      "Modern portfolio website showcasing projects, certifications, and technical skills.",
-    tech: ["React.js", "Tailwind CSS", "Framer Motion"],
-    category: "web",
-    image: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800&q=80",
+      "Personal portfolio website built with React, Vite, Tailwind CSS, and Framer Motion during the KodBud Solutions internship.",
+    tech: ["React.js", "Vite", "Tailwind CSS", "Framer Motion"],
+    image: "/profile.jpg",
+    githubUrl: "https://github.com/codewithayush-04/portfoliodev",
     liveUrl: "#",
-    githubUrl: "#",
   },
-];
-
-export const projectFilters: { id: ProjectCategory; label: string }[] = [
-  { id: "all", label: "All" },
-  { id: "fullstack", label: "Full Stack" },
-  { id: "web", label: "Web" },
-  { id: "game", label: "Games" },
 ];

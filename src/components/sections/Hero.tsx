@@ -34,7 +34,6 @@ const socialLinks = [
   { icon: FaLinkedin, href: siteConfig.social.linkedin, label: "LinkedIn" },
   { icon: FaEnvelope, href: siteConfig.social.email, label: "Email" },
   { icon: SiLeetcode, href: siteConfig.social.leetcode, label: "LeetCode" },
-  { icon: SiHackerrank, href: siteConfig.social.hackerrank, label: "HackerRank" },
   { icon: FaTwitter, href: siteConfig.social.twitter, label: "Twitter" },
 ];
 
@@ -101,9 +100,9 @@ export default function Hero() {
               <div className="absolute inset-0 gradient-border rounded-3xl">
                 <div className="w-full h-full rounded-3xl overflow-hidden glass-light">
                   <img
-                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80"
-                    alt="Ayush Gupta - Developer"
-                    className="w-full h-full object-cover"
+                    src={siteConfig.profileImage}
+                    alt={`${siteConfig.name} - Developer`}
+                    className="w-full h-full object-cover object-top"
                     loading="eager"
                   />
                 </div>

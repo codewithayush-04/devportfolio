@@ -19,8 +19,8 @@ export default function Skills({ compact: _compact }: SkillsProps) {
             className={cn(
               "rounded-lg px-3 py-1.5 text-sm font-medium transition-colors cursor-pointer",
               activeCategory === cat.id
-                ? "bg-primary text-white"
-                : "border border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                ? "bg-yellow-400 text-black"
+                : "border border-[#2a2a3a] text-slate-400 hover:border-yellow-400/40 hover:text-white"
             )}
           >
             {cat.label}
@@ -34,10 +34,8 @@ export default function Skills({ compact: _compact }: SkillsProps) {
             key={skill.name}
             className="card-hover flex flex-col items-center gap-3 py-5 text-center"
           >
-            <skill.icon className="h-8 w-8 text-primary dark:text-blue-400" />
-            <span className="text-sm font-medium text-slate-700 dark:text-slate-200">
-              {skill.name}
-            </span>
+            <skill.icon className="h-8 w-8" style={{ color: skill.color }} />
+            <span className="text-sm font-medium text-slate-300">{skill.name}</span>
           </div>
         ))}
       </div>
