@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { FaGithub, FaLinkedin, FaEnvelope, FaArrowRight } from "react-icons/fa";
-import { SiLeetcode, SiHackerrank } from "react-icons/si";
+import { SiLeetcode } from "react-icons/si";
 import { homeSections, siteConfig } from "../config/site";
 import { QuickLinkCard } from "../components/layout/PageLayout";
 
@@ -9,7 +9,7 @@ const socialLinks = [
   { icon: FaLinkedin, href: siteConfig.social.linkedin, label: "LinkedIn" },
   { icon: FaEnvelope, href: siteConfig.social.email, label: "Email" },
   { icon: SiLeetcode, href: siteConfig.social.leetcode, label: "LeetCode" },
-  { icon: SiHackerrank, href: siteConfig.social.hackerrank, label: "HackerRank" },
+ 
 ];
 
 export default function HomePage() {
